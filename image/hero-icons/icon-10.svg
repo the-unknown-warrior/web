@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Wortagent">
+<defs><clipPath id="wclip"><path d="M256.0 247.1 L323.7 397.3 L396.9 160.0 L352.9 160.0 L316.3 278.7 L262.8 160.0 L249.2 160.0 L195.7 278.7 L159.1 160.0 L115.1 160.0 L188.3 397.3Z"/></clipPath></defs>
+<polygon points="154,0 358,0 512,154 512,358 358,512 154,512 0,358 0,154" fill="#ffffff" stroke="#d5d5cf" stroke-width="3"/>
+<polygon points="154,0 358,0 512,154 512,358 358,512 154,512 0,358 0,154" fill="none" stroke="#0b0b0d" stroke-width="0" />
+<circle cx="256" cy="256" r="226" fill="none" stroke="#e5102f" stroke-width="4" stroke-dasharray="5 13" stroke-linecap="butt" opacity=".9"/>
+<path d="M116 162V116H162 M350 116H396V162 M396 350V396H350 M162 396H116V350" fill="none" stroke="#0b0b0d" stroke-width="9" stroke-linecap="square"/>
+<path d="M159.1 160.0 L115.1 160.0 L188.3 397.3 L188.3 397.3 L195.7 278.7Z" fill="#e5102f"/>
+<path d="M249.2 160.0 L195.7 278.7 L195.7 278.7 L188.3 397.3 L256.0 247.1 L256.0 160.0Z" fill="#c96a00"/>
+<path d="M323.7 397.3 L316.3 278.7 L316.3 278.7 L262.8 160.0 L256.0 160.0 L256.0 247.1Z" fill="#4a8a00"/>
+<path d="M323.7 397.3 L396.9 160.0 L352.9 160.0 L316.3 278.7 L323.7 397.3Z" fill="#6b3df5"/>
+<path d="M195.7 278.1L188.3 397.9" stroke="#ffffff" stroke-width="3" clip-path="url(#wclip)"/>
+<path d="M256.0 136.0L256.0 256.0" stroke="#ffffff" stroke-width="3" clip-path="url(#wclip)"/>
+<path d="M316.3 278.1L323.7 397.9" stroke="#ffffff" stroke-width="3" clip-path="url(#wclip)"/>
+<circle cx="256" cy="304" r="7" fill="#0b0b0d"/>
+<circle cx="256" cy="304" r="17" fill="none" stroke="#d6149e" stroke-width="4"/>
+</svg>

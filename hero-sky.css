@@ -1,0 +1,282 @@
+/* ==========================================================================
+   GLAZNI — homepage hero: night sky
+   Self-contained. Every class is prefixed "hs-" / "hero-sky" so nothing here
+   can collide with style.css (which already uses .hero, .field, .logo, etc.).
+   Uses the existing tokens --ink and --ink-dim from style.css.
+   ========================================================================== */
+
+.hero-sky{
+  position:relative;
+  isolation:isolate;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#000;
+  color:var(--ink);
+}
+
+/* ---------- starfield (two tiled layers; the second one twinkles) ---------- */
+.hero-sky::before,
+.hero-sky::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-sky::before{
+  opacity:.9;
+  background-repeat:repeat;
+  background-size:211px 197px;
+  background-image:
+    radial-gradient(1px 1px at 23px 41px,#fff,transparent),
+    radial-gradient(1px 1px at 137px 93px,rgba(255,255,255,.8),transparent),
+    radial-gradient(1.5px 1.5px at 81px 167px,#fff,transparent),
+    radial-gradient(1px 1px at 189px 12px,rgba(255,255,255,.7),transparent),
+    radial-gradient(1px 1px at 54px 118px,rgba(255,255,255,.8),transparent);
+}
+.hero-sky::after{
+  opacity:.8;
+  background-size:331px 283px;
+  animation:hs-twinkle 5s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.5px 1.5px at 66px 29px,#fff,transparent),
+    radial-gradient(1px 1px at 241px 142px,#fff,transparent),
+    radial-gradient(2px 2px at 133px 251px,rgba(255,255,255,.9),transparent),
+    radial-gradient(1px 1px at 301px 77px,rgba(255,255,255,.75),transparent);
+}
+@keyframes hs-twinkle{ from{opacity:.35} to{opacity:.9} }
+
+/* ---------- planets, sun, bright stars, shooting stars ---------- */
+.hs-sky{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.hs-planet{
+  position:absolute;
+  width:var(--p);
+  height:var(--p);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,var(--c1),var(--c2) 55%,var(--c3) 100%);
+  box-shadow:
+    inset calc(var(--p)*-.28) calc(var(--p)*-.2) calc(var(--p)*.4) rgba(0,0,0,.72),
+    0 0 calc(var(--p)*.5) var(--glow);
+  animation:hs-pdrift var(--t,18s) ease-in-out infinite alternate;
+}
+@keyframes hs-pdrift{ to{ transform:translate(6px,-8px); } }
+.hs-planet.is-ringed::after{
+  content:"";
+  position:absolute;
+  left:-58%; right:-58%;
+  top:50%;
+  height:36%;
+  margin-top:-18%;
+  border:2px solid rgba(226,196,150,.55);
+  border-radius:50%;
+  transform:rotate(-20deg);
+}
+.hs-planet.is-banded{
+  background:
+    linear-gradient(180deg,transparent 18%,rgba(120,70,30,.35) 20% 28%,transparent 30% 46%,rgba(140,90,50,.3) 48% 56%,transparent 58%),
+    radial-gradient(circle at 30% 28%,var(--c1),var(--c2) 55%,var(--c3) 100%);
+}
+.hs-moon{
+  position:absolute;
+  width:calc(var(--p)*.3);
+  height:calc(var(--p)*.3);
+  border-radius:50%;
+  right:-42%;
+  top:-14%;
+  background:radial-gradient(circle at 30% 30%,#e8e8ea,#7b7d84 70%);
+  box-shadow:inset -2px -2px 4px rgba(0,0,0,.6);
+}
+.hs-sun{
+  position:absolute;
+  width:clamp(18px,2.2vw,30px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle,#fffbe8 0%,#ffe08a 45%,#ffb347 100%);
+  box-shadow:
+    0 0 14px 6px rgba(255,200,100,.55),
+    0 0 44px 16px rgba(255,150,50,.28),
+    0 0 110px 40px rgba(255,120,40,.12);
+  animation:hs-sunpulse 6s ease-in-out infinite alternate;
+}
+@keyframes hs-sunpulse{ from{filter:brightness(.92)} to{filter:brightness(1.15)} }
+.hs-flare{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 8px 3px rgba(255,255,255,.7),0 0 24px 8px rgba(255,255,255,.22);
+  animation:hs-twinkle 3.4s ease-in-out infinite alternate;
+}
+.hs-flare::before,
+.hs-flare::after{
+  content:"";
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+}
+.hs-flare::before{ width:46px; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent); }
+.hs-flare::after{ width:1px; height:46px; background:linear-gradient(180deg,transparent,rgba(255,255,255,.85),transparent); }
+
+.hs-shoot{
+  position:absolute;
+  width:130px;
+  height:2px;
+  border-radius:2px;
+  opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15) 40%,#fff);
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.9));
+  transform:rotate(var(--a)) translateX(0);
+  animation:hs-shoot var(--d) cubic-bezier(.3,.1,.6,1) forwards;
+}
+@keyframes hs-shoot{
+  0%{ opacity:0; transform:rotate(var(--a)) translateX(0); }
+  12%{ opacity:1; }
+  100%{ opacity:0; transform:rotate(var(--a)) translateX(var(--dist)); }
+}
+
+/* ---------- soft fade from the hero's full black into the page colour below ---------- */
+.hs-fade{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  z-index:2;
+  height:clamp(220px,42%,420px);
+  pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(5,6,7,0)    0%,
+    rgba(5,6,7,.05) 18%,
+    rgba(5,6,7,.16) 36%,
+    rgba(5,6,7,.36) 54%,
+    rgba(5,6,7,.62) 72%,
+    rgba(5,6,7,.88) 88%,
+    rgb(5,6,7)     100%);
+}
+/* no hard divider line where the hero hands over to the next section */
+.hero-sky + .section{ border-top:0; }
+
+/* ---------- dark patch behind the title ---------- */
+.hs-spot{
+  position:absolute;
+  z-index:3;
+  left:50%; top:50%;
+  width:min(920px,94vw);
+  height:min(340px,46vh);
+  translate:-50% -50%;
+  pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,1) 0%,rgba(0,0,0,.97) 62%,rgba(0,0,0,0) 100%);
+}
+
+/* ---------- title: the two-colour Glazni Inc lockup, blue part cycles colour ---------- */
+.hs-title{
+  position:relative;
+  z-index:5;
+  margin:0;
+  padding:0 4vw;
+}
+.hs-title img{
+  display:block;
+  width:min(52vw,620px);
+  height:auto;
+  animation:hs-colour 26s ease-in-out infinite;
+}
+@keyframes hs-colour{
+  0%,100%{ filter:hue-rotate(0deg)   saturate(1.15) brightness(1); }
+  12%    { filter:hue-rotate(76deg)  saturate(1.15) brightness(1); }
+  24%    { filter:hue-rotate(121deg) saturate(1.15) brightness(1); }
+  36%    { filter:hue-rotate(161deg) saturate(1.15) brightness(1); }
+  48%    { filter:hue-rotate(181deg) saturate(1.15) brightness(1.12); }
+  60%    { filter:hue-rotate(211deg) saturate(1.15) brightness(1.35); }
+  74%    { filter:hue-rotate(291deg) saturate(1.15) brightness(1); }
+  88%    { filter:hue-rotate(346deg) saturate(1.15) brightness(1); }
+}
+
+/* ---------- draggable logos ---------- */
+.hs-field{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+}
+.hs-float{
+  position:absolute;
+  pointer-events:auto;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  animation:hs-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+.hs-float.is-drag{ cursor:grabbing; animation-play-state:paused; z-index:10; }
+@keyframes hs-drift{
+  0%  { transform:translate(0,0) rotate(var(--r0)); }
+  50% { transform:translate(var(--dx),var(--dy)) rotate(var(--r1)); }
+  100%{ transform:translate(calc(var(--dx)*-.7),calc(var(--dy)*.6)) rotate(var(--r0)); }
+}
+.hs-logo{
+  width:var(--s);
+  height:var(--s);
+  transition:transform .18s cubic-bezier(.16,.8,.24,1);
+}
+.hs-float:hover .hs-logo{ transform:scale(1.14); }
+.hs-float.is-drag .hs-logo{ transform:scale(1.25); }
+.hs-logo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  -webkit-user-drag:none;
+  user-select:none;
+}
+
+/* ---------- scroll cue ---------- */
+.hs-cue{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:30px;
+  translate:-50% 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  color:var(--ink-dim);
+  font:500 12px 'IBM Plex Mono',monospace;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  animation:hs-bob 1.8s ease-in-out infinite;
+  transition:color .2s;
+}
+.hs-cue:hover{ color:var(--ink); }
+.hs-cue svg{ width:18px; height:18px; }
+@keyframes hs-bob{ 50%{ transform:translateY(6px); } }
+
+/* ---------- top bar: hidden at the top of the homepage, slides in on first scroll ----------
+   Uses the .is-scrolled class that script.js already toggles. No transform in the
+   visible state, so the mobile menu drawer (position:fixed) keeps working. */
+body.has-hero-sky .nav{
+  transition:background .3s var(--ease),border-color .3s var(--ease),transform .45s var(--ease),visibility 0s;
+}
+body.has-hero-sky .nav:not(.is-scrolled):not(.menu-open){
+  transform:translateY(-110%);
+  visibility:hidden;
+  transition:background .3s var(--ease),border-color .3s var(--ease),transform .45s var(--ease),visibility 0s linear .45s;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-sky::after,
+  .hs-planet,
+  .hs-sun,
+  .hs-flare,
+  .hs-title img,
+  .hs-cue{ animation:none; }
+  .hs-float{ animation-duration:calc(var(--dur)*2); }
+}

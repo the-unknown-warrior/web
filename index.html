@@ -7,8 +7,9 @@
 <meta name="description" content="Glazni is a holding company operating a growing index of ventures across software, marketing, talent, hospitality technology, privacy-first computing and website hosting — grown from an original mobile-first studio founded in Moscow.">
 <link rel="icon" href="image/small_logo.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero-sky.css">
 </head>
-<body data-page="index">
+<body data-page="index" class="has-hero-sky">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -54,70 +55,24 @@
 </nav>
 
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow reveal visible" data-i18n="hero.eyebrow">Glazni — Moscow · Berlin · Europe-wide</div>
-        <h1 class="reveal visible" data-i18n-html="hero.titleHtml">One holding company.<br><span>An index of ventures.</span></h1>
-        <p class="hero-sub reveal visible" data-i18n="hero.sub">Glazni began as a mobile-first software studio, building premium, privacy-focused iOS and Android apps for clients across Russia, Germany and the rest of Europe. Today it's the holding company behind a growing index of independent ventures — spanning software, marketing, talent, hospitality technology, privacy-first computing and website hosting.</p>
-        <div class="hero-actions reveal visible">
-          <a href="#ventures" class="btn btn-primary"><span data-i18n="hero.ctaExplore">Explore the ventures</span>
-            <svg viewBox="0 0 14 14" fill="none"><path d="M7 2V12M7 12L2.5 7.5M7 12L11.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="careers.html" class="btn btn-ghost" data-i18n="hero.ctaRoles">See open roles</a>
-        </div>
-        <div class="hero-foot reveal visible">
-          <div><strong data-i18n="hero.stats.0.num">7 ventures</strong><span data-i18n="hero.stats.0.desc">Software, marketing, talent, hospitality, privacy &amp; hosting tech</span></div>
-          <div><strong data-i18n="hero.stats.1.num">6+ yrs</strong><span data-i18n="hero.stats.1.desc">Building in production, since our first studio</span></div>
-          <div><strong data-i18n="hero.stats.2.num">Moscow · Berlin</strong><span data-i18n="hero.stats.2.desc">Engineering roots &amp; European hub</span></div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <img src="image/hero.webp" alt="Glazni" onerror="this.closest('.hero-visual').style.display='none'">
-      </div>
-    </div>
+<section class="hero-sky" aria-label="Glazni">
+  <div class="hs-sky" id="hsSky" aria-hidden="true">
+    <div class="hs-planet is-ringed" style="--p:clamp(26px,3.4vw,48px);--c1:#f1d9a8;--c2:#b98e55;--c3:#4a3520;--glow:rgba(226,190,130,.18);left:9%;top:17%;--t:20s"></div>
+    <div class="hs-planet is-banded" style="--p:clamp(22px,2.9vw,40px);--c1:#f3c58f;--c2:#c8763a;--c3:#3d1d0c;--glow:rgba(230,140,70,.16);left:15%;top:76%;--t:23s"></div>
+    <div class="hs-planet" style="--p:clamp(14px,1.6vw,22px);--c1:#ee9a7a;--c2:#b0442a;--c3:#2e0d06;--glow:rgba(220,90,60,.14);left:84%;top:72%;--t:17s"></div>
+    <div class="hs-planet" style="--p:clamp(18px,2.3vw,32px);--c1:#d7e6ea;--c2:#7f9aa6;--c3:#1d2a30;--glow:rgba(190,220,230,.14);left:73%;top:30%;--t:21s"><i class="hs-moon"></i></div>
+    <div class="hs-sun" style="left:91%;top:11%"></div>
+    <div class="hs-flare" style="left:34%;top:11%"></div>
+    <div class="hs-flare" style="left:61%;top:88%;animation-delay:-1.6s"></div>
   </div>
-</section>
-
-<!-- ================= MEDIA STRIP ================= -->
-<section class="media-strip">
-  <div class="media-strip-inner">
-    <a href="apps.html" class="media-tile">
-      <img src="image/apps-tile.webp" alt="Glazni Apps" data-i18n-attr="alt:media.apps.name">
-      <div class="media-tile-label"><span data-i18n="media.apps.name">Glazni Apps</span><span data-i18n="media.apps.sub">Mobile &amp; web engineering</span></div>
-    </a>
-    <a href="degoogle.html" class="media-tile">
-      <img src="image/degoogle-tile.webp" alt="Glazni DeGoogle" data-i18n-attr="alt:media.degoogle.name">
-      <div class="media-tile-label"><span data-i18n="media.degoogle.name">Glazni DeGoogle</span><span data-i18n="media.degoogle.sub">Privacy-first devices</span></div>
-    </a>
-    <a href="dine.html" class="media-tile">
-      <img src="image/dine-tile.webp" alt="Glazni Dine" data-i18n-attr="alt:media.dine.name">
-      <div class="media-tile-label"><span data-i18n="media.dine.name">Glazni Dine</span><span data-i18n="media.dine.sub">Restaurant &amp; delivery tech</span></div>
-    </a>
-    <a href="talent.html" class="media-tile">
-      <img src="image/talent-tile.webp" alt="Glazni Talent" data-i18n-attr="alt:media.talent.name">
-      <div class="media-tile-label"><span data-i18n="media.talent.name">Glazni Talent</span><span data-i18n="media.talent.sub">Global hiring</span></div>
-    </a>
-  </div>
-</section>
-
-<!-- ================= TICKER ================= -->
-<section class="ticker">
-  <div class="ticker-track">
-    <span class="ticker-item"><span data-i18n="ticker.moscow.place">Moscow</span> <b data-i18n="ticker.moscow.tag">Engineering HQ</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.berlin.place">Berlin</span> <b data-i18n="ticker.berlin.tag">European hub</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.europe.place">Europe-wide</span> <b data-i18n="ticker.europe.tag">Remote coverage</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.founded.text">Founded in Moscow</span> <b data-i18n="ticker.founded.tag">6+ years ago</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.apps.name">Glazni Apps</span> <b data-i18n="ticker.apps.tag">Mobile &amp; web</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.growth.name">Glazni Growth</span> <b data-i18n="ticker.growth.tag">Marketing</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.talent.name">Glazni Talent</span> <b data-i18n="ticker.talent.tag">People</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.dine.name">Glazni Dine</span> <b data-i18n="ticker.dine.tag">Hospitality tech</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.studio.name">Glazni Studio</span> <b data-i18n="ticker.studio.tag">Client builds</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.degoogle.name">Glazni DeGoogle</span> <b data-i18n="ticker.degoogle.tag">Privacy-first devices</b></span>
-    <span class="ticker-item"><span data-i18n="ticker.migrate.name">Glazni Migrate</span> <b data-i18n="ticker.migrate.tag">Website hosting</b></span>
-  </div>
+  <div class="hs-field" id="hsField" aria-hidden="true"></div>
+  <div class="hs-fade" aria-hidden="true"></div>
+  <div class="hs-spot"></div>
+  <h1 class="hs-title"><img src="image/hero-title.png" alt="Glazni Inc" width="2472" height="366"></h1>
+  <a class="hs-cue" href="#ventures" aria-label="Scroll down">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
 </section>
 
 <!-- ================= VENTURES ================= -->
@@ -173,6 +128,45 @@
         <span class="pillar-link" data-i18n="ventures.pillars.migrate.link">See how it works →</span>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- ================= MEDIA STRIP ================= -->
+<section class="media-strip">
+  <div class="media-strip-inner">
+    <a href="apps.html" class="media-tile">
+      <img src="image/apps-tile.webp" alt="Glazni Apps" data-i18n-attr="alt:media.apps.name">
+      <div class="media-tile-label"><span data-i18n="media.apps.name">Glazni Apps</span><span data-i18n="media.apps.sub">Mobile &amp; web engineering</span></div>
+    </a>
+    <a href="degoogle.html" class="media-tile">
+      <img src="image/degoogle-tile.webp" alt="Glazni DeGoogle" data-i18n-attr="alt:media.degoogle.name">
+      <div class="media-tile-label"><span data-i18n="media.degoogle.name">Glazni DeGoogle</span><span data-i18n="media.degoogle.sub">Privacy-first devices</span></div>
+    </a>
+    <a href="dine.html" class="media-tile">
+      <img src="image/dine-tile.webp" alt="Glazni Dine" data-i18n-attr="alt:media.dine.name">
+      <div class="media-tile-label"><span data-i18n="media.dine.name">Glazni Dine</span><span data-i18n="media.dine.sub">Restaurant &amp; delivery tech</span></div>
+    </a>
+    <a href="talent.html" class="media-tile">
+      <img src="image/talent-tile.webp" alt="Glazni Talent" data-i18n-attr="alt:media.talent.name">
+      <div class="media-tile-label"><span data-i18n="media.talent.name">Glazni Talent</span><span data-i18n="media.talent.sub">Global hiring</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<section class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span data-i18n="ticker.moscow.place">Moscow</span> <b data-i18n="ticker.moscow.tag">Engineering HQ</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.berlin.place">Berlin</span> <b data-i18n="ticker.berlin.tag">European hub</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.europe.place">Europe-wide</span> <b data-i18n="ticker.europe.tag">Remote coverage</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.founded.text">Founded in Moscow</span> <b data-i18n="ticker.founded.tag">6+ years ago</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.apps.name">Glazni Apps</span> <b data-i18n="ticker.apps.tag">Mobile &amp; web</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.growth.name">Glazni Growth</span> <b data-i18n="ticker.growth.tag">Marketing</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.talent.name">Glazni Talent</span> <b data-i18n="ticker.talent.tag">People</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.dine.name">Glazni Dine</span> <b data-i18n="ticker.dine.tag">Hospitality tech</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.studio.name">Glazni Studio</span> <b data-i18n="ticker.studio.tag">Client builds</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.degoogle.name">Glazni DeGoogle</span> <b data-i18n="ticker.degoogle.tag">Privacy-first devices</b></span>
+    <span class="ticker-item"><span data-i18n="ticker.migrate.name">Glazni Migrate</span> <b data-i18n="ticker.migrate.tag">Website hosting</b></span>
   </div>
 </section>
 
@@ -358,5 +352,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="hero-sky.js"></script>
 </body>
 </html>
