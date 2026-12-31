@@ -1035,9 +1035,6 @@ footer{ border-top:1px solid var(--line); padding:70px 0 30px; }
   .nav{ background:rgba(247,249,251,0); }
   .nav.is-scrolled{ background:rgba(247,249,251,0.9); }
 
-  /* the logo was drawn for a dark background, so it keeps one */
-  .brand-logo-plate{ background:#050607; padding:7px 10px; border-radius:var(--radius-sm); }
-
   .ventures-dropdown a:hover,
   .lang-option:hover,
   .registry-row:hover,
@@ -1049,13 +1046,16 @@ footer{ border-top:1px solid var(--line); padding:70px 0 30px; }
 
   /* text that sits on a dark photo overlay stays light */
   .media-tile-label{ --ink:#F4F6F8; --ink-faint:#AEB6BF; }
-
-  /* the homepage night sky stays a night sky */
-  .hero-sky{ --ink:#F4F6F8; --ink-dim:#98A1AB; }
-  .hero-sky .hs-fade{ display:none; }
 }
 
 @media (prefers-color-scheme: light) and (min-width:881px){
   .ventures-dropdown,
   .lang-menu{ box-shadow:0 16px 40px rgba(16,20,26,0.14); }
+}
+
+@media (max-width:560px){
+  .btn{ white-space:normal; text-align:center; justify-content:center; max-width:100%; }
+}
+@media (max-width:1240px){
+  .nav-inner{ padding-left:20px; padding-right:20px; }
 }

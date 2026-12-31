@@ -280,3 +280,42 @@ body.has-hero-sky .nav:not(.is-scrolled):not(.menu-open){
   .hs-cue{ animation:none; }
   .hs-float{ animation-duration:calc(var(--dur)*2); }
 }
+
+/* ---------- light theme: daytime version of the same sky ---------- */
+@media (prefers-color-scheme: light){
+  .hero-sky{ background:linear-gradient(180deg,#CBE4FA 0%,#E6F2FD 55%,#F7F9FB 100%); }
+  .hero-sky::before,
+  .hero-sky::after{ filter:brightness(0) invert(30%) sepia(1) saturate(5) hue-rotate(170deg); }
+  .hero-sky::before{ opacity:.45; }
+  .hs-spot,
+  .hs-fade{ display:none; }
+
+  /* white letters turn dark, the coloured part stays coloured */
+  .hs-title img{ filter:invert(1) hue-rotate(180deg) saturate(1.15); animation-name:hs-colour-light; }
+
+  .hs-planet{
+    box-shadow:
+      inset calc(var(--p)*-.28) calc(var(--p)*-.2) calc(var(--p)*.4) rgba(0,0,0,.35),
+      0 6px 16px rgba(16,20,26,.18);
+  }
+  .hs-planet.is-ringed::after{ border-color:rgba(130,95,50,.65); }
+
+  .hs-flare{ background:#0270A8; box-shadow:0 0 8px 3px rgba(2,112,168,.35); }
+  .hs-flare::before{ background:linear-gradient(90deg,transparent,rgba(2,112,168,.7),transparent); }
+  .hs-flare::after{ background:linear-gradient(180deg,transparent,rgba(2,112,168,.7),transparent); }
+
+  .hs-shoot{
+    background:linear-gradient(90deg,transparent,rgba(2,112,168,.25) 40%,#0270A8);
+    filter:drop-shadow(0 0 4px rgba(2,112,168,.5));
+  }
+
+  /* lifts white app icons off the pale sky */
+  .hs-logo{ filter:drop-shadow(0 4px 8px rgba(16,20,26,.25)); }
+}
+
+@keyframes hs-colour-light{
+  0%,100%{ filter:invert(1) hue-rotate(180deg) hue-rotate(0deg)   saturate(1.15); }
+  25%    { filter:invert(1) hue-rotate(180deg) hue-rotate(90deg)  saturate(1.15); }
+  50%    { filter:invert(1) hue-rotate(180deg) hue-rotate(180deg) saturate(1.15); }
+  75%    { filter:invert(1) hue-rotate(180deg) hue-rotate(270deg) saturate(1.15); }
+}
